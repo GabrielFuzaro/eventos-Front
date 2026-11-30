@@ -90,13 +90,13 @@ src/app
 O sistema segue rigorosamente o design institucional da Prefeitura Municipal de Uberaba (PMU) operado pela CODIUB, estruturado em duas faces:
 
 ### Face 1: Painel Administrativo CMS (`ADMIN`)
-- **Navbar Superior:** Fundo Navy (`bg-codiub-navy` / `#042D62`) com logo branca horizontal (`assets/logo/prefeitura/pmu-colorida-texto-branco-horizontal.png`).
+- **Navbar Superior:** Fundo Navy (`bg-codiub-navy` / `#042D62`) com logo branca horizontal (`assets/logo/prefeitura/pmu-colorida-texto-branco-horizontal.png`, `h-11 w-auto object-contain sm:h-14`).
 - **Sidebar Retrátil:** Lateral esquerda clara com botão hambúrguer `☰` recolhível (`GE`). Links: Eventos, Minha Conta e Portal da Prefeitura.
 - **Sem Breadcrumb:** Foco operacional direto.
 - **Painel de Indicadores:** Cards de KPIs no topo (`rounded-panel` com números de alto contraste) e botão de alternância `alternarEstatisticas()`.
 
 ### Face 2: Área Pública (`USER` e Cidadão Anônimo)
-- **Cabeçalho Superior Branco:** Barra branca de altura compacta (`p-3`) com logo colorida horizontal (`assets/logo/prefeitura/pmu-colorida-horizontal.png`) e identificação do usuário / link "Minha conta" / botão de saída à direita.
+- **Cabeçalho Superior Branco:** Barra branca limpa (`bg-white p-3`, sem `border-b`) com logo colorida horizontal (`assets/logo/prefeitura/pmu-colorida-horizontal.png`, `h-12 w-auto object-contain sm:h-[60px]`) e identificação do usuário / link "Minha conta" / botão de saída à direita. **Não** adicionar barra de links rápidos, painel de acessibilidade (`A+/A-/Contraste/Resetar`) nem widget VLibras.
 - **Faixa de Título Navy:** Barra navy sólida (`bg-codiub-navy`, padding `p-5 md:p-10`) com título limpo em branco ("Eventos") em sentence case.
 - **Breadcrumb Acessível:** `Portal da Prefeitura › FacilitaTudo › Início` com separador chevron em `text-gray-500` (contraste WCAG AA).
 - **Indicadores no Topo:** Na Área Pública (`!authService.isAdmin()`), a grade de 4 indicadores resumidos (`Eventos abertos`, `Em lista de espera`, `Total no recorte`, `Vagas ofertadas`) fica posicionada **no topo da página**, logo abaixo do cabeçalho `"Agenda de eventos"` e **acima** da barra única de filtros (`grid grid-cols-1 gap-3 sm:grid-cols-4 mb-8`).

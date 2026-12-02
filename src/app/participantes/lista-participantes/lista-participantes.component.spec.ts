@@ -35,10 +35,10 @@ describe('ListaParticipantesComponent', () => {
     const mockParticipante = {
       id: 10,
       nome: 'Maria Souza',
-      email: 'maria@uberaba.mg.gov.br',
+      email: 'maria@exemplo.com',
       evento: {
         id: 1,
-        nome: 'Seminário Municipal',
+        nome: 'Seminário de Tecnologia',
         local: 'Centro Administrativo',
         capacidade_maxima: 50,
         status: 'ABERTO',

@@ -1,6 +1,6 @@
 import { OPCOES_TAMANHO_PAGINA, calcularPaginasVisiveis } from './paginacao';
 
-describe('Paginação CODIUB', () => {
+describe('Paginação', () => {
   it('deve disponibilizar as opções padrão de 5, 10 e 20 itens por página', () => {
     expect(OPCOES_TAMANHO_PAGINA).toEqual([5, 10, 20]);
   });

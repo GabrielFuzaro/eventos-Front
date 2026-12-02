@@ -1,6 +1,6 @@
 import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { firstValueFrom } from 'rxjs';
+import { first, firstValueFrom } from 'rxjs';
 import { Categoria } from 'src/app/models/categoria';
 import { agoraInputDataHora } from 'src/app/models/evento';
 import { CategoriaService } from 'src/app/services/categoria.service';
@@ -32,26 +32,22 @@ export class FormularioEventosComponent implements OnInit {
   dataMinima = agoraInputDataHora(); // A API não aceita data no passado
 
   eventoFormulario = new FormGroup({
-    nome: new FormControl('', Validators.required),
-    local: new FormControl('', Validators.required),
-    capacidade_maxima: new FormControl(null, [Validators.required, Validators.min(1)]),
-    data_evento: new FormControl(null, Validators.required),
-    categoriaId: new FormControl(null, Validators.required)
-  });
+    nome: new FormControl<string>('', Validators.required),
+    local: new FormControl<string>('', Validators.required),
+    capacidade_maxima: new FormControl(0, [Validators.required, Validators.min(1)]),
+    data_evento: new FormControl<string | null>(null, Validators.required),
+    categoriaId: new FormControl<number | null>(null, Validators.required)
+  })
 
   ngOnInit(): void {
     this.listarCategorias();
   }
 
-  invalido(campo: string): boolean {
-    const controle = this.eventoFormulario.get(campo);
-    return !!controle && controle.invalid && controle.touched;
-  }
+  async onSubmit(){
 
-  onSubmit(): void {
-    if (this.eventoFormulario.invalid) {
-      this.eventoFormulario.markAllAsTouched();
-      return;
+    if(this.eventoFormulario.invalid){
+      this.notifier.showError("Preecnha todos os campos corretamente")
+      return
     }
 
     const evento = {
@@ -60,24 +56,31 @@ export class FormularioEventosComponent implements OnInit {
       capacidade_maxima: this.eventoFormulario.value.capacidade_maxima!,
       data_evento: this.eventoFormulario.value.data_evento! + ':00-03:00',
       categoriaId: this.eventoFormulario.value.categoriaId!
-    };
+    }
 
     this.enviando = true;
 
     this.eventoService.cadastrarEvento(evento)
-      .subscribe({
-        next: () => {
-          // A página de eventos fecha o modal e dispara a notificação de sucesso
-          this.enviando = false;
-          this.eventoFormulario.reset();
-          this.eventoCadastradoOutput.emit();
-        },
-        error: erro => {
-          this.enviando = false;
-          this.notifier.erroApi(erro, 'Não foi possível cadastrar o evento. Tente novamente.');
-        }
-      });
+    .subscribe({
+      next: resultado => {
+        this.eventoCadastradoOutput.emit();
+        this.fecharOutput.emit();
+        this.eventoFormulario.reset();
+        this.enviando = false;
+      },
+      error: (erro) => {
+        this.notifier.showError("Erro ao cadastrar evento")
+        this.enviando = false;
+      }
+    });
+
   }
+
+  invalido(campo: string): boolean {
+    const controle = this.eventoFormulario.get(campo);
+    return !!controle && controle.invalid && controle.touched;
+  }
+
 
   async listarCategorias(): Promise<void> {
     try {

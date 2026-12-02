@@ -8,7 +8,7 @@ export interface Page<T> {
     last: boolean;
 }
 
-// Opções corporativas padrão CODIUB de itens por página (components.md §5)
+// Opções padrão da plataforma para itens por página
 export const OPCOES_TAMANHO_PAGINA: readonly number[] = [5, 10, 20];
 
 // Janela deslizante de páginas para evitar estouro horizontal em listas longas

@@ -10,48 +10,45 @@ import { AuthService } from './services/auth.service';
 })
 export class AppComponent {
 
-  // Rotas autenticadas internas (/eventos* e /minha-conta); login, cadastro e 404 ficam fora
   areaEventos = false;
+  rotaAutenticacao = false;
   menuAberto = false;
-  sidebarAberta = true;
-  cadastrosAberto = true;
   readonly ano = new Date().getFullYear();
 
   constructor(private router: Router, public authService: AuthService) {
+    this.atualizarEstadoRota(this.router.url);
     this.router.events
       .pipe(filter(evento => evento instanceof NavigationEnd))
       .subscribe(evento => {
         const url = (evento as NavigationEnd).urlAfterRedirects;
-        this.areaEventos = url.startsWith('/eventos') || url.startsWith('/minha-conta');
+        this.atualizarEstadoRota(url);
         this.menuAberto = false;
       });
   }
 
-  // Administradores nas telas de eventos usam o Layout CMS (Print 1);
-  // Usuários comuns e telas de autenticação usam o Layout Público (Print 2)
-  get modoCms(): boolean {
-    return this.areaEventos && this.authService.isAdmin();
+  private atualizarEstadoRota(url: string): void {
+    this.areaEventos = url.startsWith('/eventos') || url.startsWith('/minha-conta');
+    this.rotaAutenticacao = url.startsWith('/auth');
   }
 
   get primeiroNome(): string {
     return this.authService.getUsername();
   }
 
+  get iniciaisUsuario(): string {
+    const nome = this.primeiroNome.trim();
+    if (!nome) {
+      return 'P';
+    }
+    const partes = nome.split(/[.\s_-]+/).filter(Boolean);
+    if (partes.length >= 2) {
+      return `${partes[0][0]}${partes[1][0]}`.toUpperCase();
+    }
+    return nome.slice(0, 2).toUpperCase();
+  }
+
   alternarMenu(): void {
     this.menuAberto = !this.menuAberto;
-  }
-
-  alternarSidebar(): void {
-    this.sidebarAberta = !this.sidebarAberta;
-  }
-
-  alternarGrupoCadastros(): void {
-    if (!this.sidebarAberta) {
-      this.sidebarAberta = true;
-      this.cadastrosAberto = true;
-      return;
-    }
-    this.cadastrosAberto = !this.cadastrosAberto;
   }
 
   @HostListener('document:keydown.escape')

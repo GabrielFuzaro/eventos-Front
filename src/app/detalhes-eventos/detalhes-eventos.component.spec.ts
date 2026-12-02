@@ -26,7 +26,7 @@ describe('DetalhesEventosComponent', () => {
 
   const eventoMock: Evento = {
     id: 42,
-    nome: 'Fórum Municipal de Inovação',
+    nome: 'Fórum de Inovação e Tecnologia',
     local: 'Centro Administrativo',
     capacidade_maxima: 100,
     status: 'ABERTO',

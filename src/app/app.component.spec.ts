@@ -25,40 +25,49 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('deve renderizar o topo público (logo colorido em barra branca + faixa navy) para usuário comum/visitante', () => {
+  it('deve renderizar a marca Plateia no cabeçalho e rodapé do layout principal', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
 
-    const logoPublico = el.querySelector('header img') as HTMLImageElement | null;
-    const logoFooter = el.querySelector('footer img') as HTMLImageElement | null;
+    const header = el.querySelector('header');
+    const footer = el.querySelector('footer');
 
-    expect(logoPublico?.getAttribute('src')).toContain('assets/logo/prefeitura/pmu-colorida-horizontal.png');
-    expect(logoFooter?.getAttribute('src')).toContain('assets/logo/codiub-branca-horizontal.png');
+    expect(header?.textContent).toContain('Plateia');
+    expect(header?.textContent).toContain('Agenda de eventos');
+    expect(footer?.textContent).toContain('Plateia');
   });
 
-  it('deve renderizar o layout CMS (logo brasão colorido + texto branco sobre navy e sidebar recolhível) para Admin', () => {
+  it('deve exibir selo de Administrador e dados do usuário autenticado na área interna', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     const authService = TestBed.inject(AuthService);
+
+    spyOn(authService, 'estaLogado').and.returnValue(true);
     spyOn(authService, 'isAdmin').and.returnValue(true);
+    spyOn(authService, 'getUsername').and.returnValue('ana.silva');
     app.areaEventos = true;
+    app.rotaAutenticacao = false;
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
-    const logoCms = el.querySelector('header img') as HTMLImageElement | null;
-    const sidebar = el.querySelector('#menu-lateral');
-
-    expect(app.modoCms).toBeTrue();
-    expect(logoCms?.getAttribute('src')).toContain('assets/logo/prefeitura/pmu-colorida-texto-branco-horizontal.png');
-    expect(sidebar).toBeTruthy();
-
-    expect(app.sidebarAberta).toBeTrue();
-    app.alternarSidebar();
-    expect(app.sidebarAberta).toBeFalse();
+    expect(el.querySelector('header')?.textContent).toContain('Administrador');
+    expect(el.querySelector('header')?.textContent).toContain('ana.silva');
+    expect(app.iniciaisUsuario).toBe('AS');
   });
 
-  it('deve alternar o drawer mobile e fechá-lo ao acionar fecharMenu', () => {
+  it('deve ocultar a barra de navegação principal quando estiver em rota de autenticação', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    app.rotaAutenticacao = true;
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('header')).toBeNull();
+    expect(el.querySelector('footer')?.textContent).toContain('Plateia');
+  });
+
+  it('deve alternar o menu móvel e fechá-lo ao acionar fecharMenu', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app.menuAberto).toBeFalse();

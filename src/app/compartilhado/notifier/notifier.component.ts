@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
 import { NotificacaoToast, NotifierService, TipoNotificacao } from 'src/app/services/notifier.service';
 
-// Container global de Toasts CODIUB (components.md §13 — padrão sólido ngx-toastr):
-// - Posição: canto superior direito (top: 12px, right: 12px)
-// - Geometria: rounded-[3px], p-[15px], largura 300px, shadow-[0_0_12px_#999999]
-// - Tipografia: Open Sans text-base font-bold leading-snug text-white
-// - Ícones: SVG sólidos brancos 24x24 (h-6 w-6)
-// - Cores:
-//     sucesso -> bg-[#51A351] text-white
-//     erro    -> bg-[#BD362F] text-white
-//     aviso   -> bg-[#F89406] text-white
-//     info    -> bg-[#2F96B4] text-white
+// Container global de notificações em toast (padrão Plateia):
+// - Posição: canto superior direito
+// - Geometria: cartão arredondado com borda semântica e sombra flutuante
+// - Duração: 3s com pausa no hover/foco
 @Component({
   selector: 'app-notifier',
   templateUrl: './notifier.component.html'
@@ -28,14 +22,14 @@ export class NotifierComponent {
   classesCard(tipo: TipoNotificacao): string {
     switch (tipo) {
       case 'sucesso':
-        return 'bg-[#51A351] text-white';
+        return 'bg-brand text-white border-brand-hover';
       case 'erro':
-        return 'bg-[#BD362F] text-white';
+        return 'bg-red-700 text-white border-red-800';
       case 'aviso':
-        return 'bg-[#F89406] text-white';
+        return 'bg-amber-600 text-white border-amber-700';
       case 'info':
       default:
-        return 'bg-[#2F96B4] text-white';
+        return 'bg-ink text-white border-stone-700';
     }
   }
 }

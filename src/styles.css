@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design CODIUB (Modo Prefeitura): tokens em tailwind.codiub.preset.js. Use estas classes antes de criar estilos novos. */
+/* Design System Plateia: tokens em tailwind.config.js. */
 
 @layer base {
   html {
@@ -10,17 +10,16 @@
   }
 
   body {
-    @apply bg-white font-sans text-sm text-gray-900 antialiased;
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
   }
 
   ::selection {
-    @apply bg-blue-100 text-codiub-ink;
+    @apply bg-brand-soft text-ink;
   }
 
-  /* Scrollbar fina com polegar navy */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #042D62 #F3F4F6;
+    scrollbar-color: #0F6A53 #EFEFEC;
   }
 
   *::-webkit-scrollbar {
@@ -29,11 +28,11 @@
   }
 
   *::-webkit-scrollbar-track {
-    background: #F3F4F6;
+    background: #EFEFEC;
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #042D62;
+    background: #0F6A53;
     border-radius: 999px;
   }
 
@@ -48,94 +47,93 @@
 }
 
 @layer components {
-  /* Superfícies */
+  /* Superfícies e tipografia */
   .card {
-    @apply rounded-lg border border-gray-200 bg-white shadow-sm;
+    @apply rounded-2xl border border-line bg-paper shadow-card;
   }
 
   .page-title {
-    @apply text-lg font-bold text-codiub-brand;
+    @apply font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl;
   }
 
   .card-title {
-    @apply text-base font-bold text-codiub-ink sm:text-lg;
+    @apply font-display text-lg font-bold tracking-tight text-ink;
   }
 
   .eyebrow {
-    @apply text-eyebrow uppercase text-gray-500;
+    @apply text-xs font-semibold text-muted;
   }
 
   .micro-label {
-    @apply text-micro font-bold uppercase tracking-wider text-gray-500;
+    @apply text-xs font-medium text-muted;
   }
 
-  /* Campos */
+  /* Campos de formulário */
   .label {
-    @apply mb-1 block text-sm font-medium text-gray-700;
+    @apply mb-1.5 block text-sm font-medium text-ink;
   }
 
   .input {
-    @apply block h-control w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 transition-colors
-      placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500
-      disabled:border-transparent disabled:bg-codiub-disabled disabled:text-gray-800 sm:text-sm;
+    @apply block h-control w-full rounded-xl border border-line bg-paper px-3.5 text-base text-ink transition-colors
+      placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20
+      disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted sm:text-sm;
   }
 
   .input-lg {
-    @apply block h-control-lg w-full rounded-lg border border-gray-300 bg-white px-4 text-base text-codiub-ink transition-colors
-      placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500;
+    @apply block h-control-lg w-full rounded-xl border border-line bg-paper px-4 text-base text-ink transition-colors
+      placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm;
   }
 
   .input-invalid {
-    @apply border-red-600 bg-red-50 focus:border-red-600 focus:ring-red-600;
+    @apply border-red-600 bg-red-50/60 focus:border-red-600 focus:ring-red-600/20;
   }
 
   .field-error {
-    @apply block pt-1 text-xs text-red-700;
+    @apply block pt-1.5 text-xs font-medium text-red-700;
   }
 
   .field-help {
-    @apply mt-1 block text-sm text-gray-600;
+    @apply mt-1.5 block text-xs text-muted;
   }
 
-  /* Botões: pílula de 42px, um primário por área */
+  /* Botões */
   .btn {
-    @apply inline-flex h-control items-center justify-center gap-2 whitespace-nowrap rounded-full border px-6 text-sm font-semibold
-      transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+    @apply inline-flex h-control items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-5 text-sm font-semibold
+      transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
       disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn border-transparent bg-codiub-brand text-white hover:bg-codiub-brand-hover active:bg-codiub-brand-active
-      focus-visible:ring-blue-600 disabled:hover:bg-codiub-brand;
+    @apply btn border-transparent bg-brand text-white shadow-sm hover:bg-brand-hover active:bg-brand-active
+      focus-visible:ring-brand disabled:hover:bg-brand;
   }
 
   .btn-primary-lg {
-    @apply btn-primary h-control-lg px-8 font-bold;
+    @apply btn-primary h-control-lg px-6;
   }
 
   .btn-secondary {
-    @apply btn border-blue-600 bg-white text-blue-600 hover:bg-blue-100 focus-visible:ring-blue-600 disabled:hover:bg-white;
+    @apply btn border-line bg-paper text-ink hover:border-brand/40 hover:bg-subtle focus-visible:ring-brand disabled:hover:bg-paper;
   }
 
   .btn-danger {
     @apply btn border-transparent bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600;
   }
 
-  /* Terciário / link */
   .btn-ghost {
-    @apply btn border-transparent bg-transparent px-4 font-medium text-blue-600 hover:underline focus-visible:ring-blue-600;
+    @apply btn border-transparent bg-transparent px-3.5 font-medium text-muted hover:bg-subtle hover:text-ink focus-visible:ring-brand;
   }
 
   .link {
-    @apply font-semibold text-blue-600 hover:text-blue-700 hover:underline focus:outline-none focus-visible:rounded focus-visible:ring-2
-      focus-visible:ring-blue-600;
+    @apply font-semibold text-brand hover:text-brand-hover hover:underline focus:outline-none focus-visible:rounded focus-visible:ring-2
+      focus-visible:ring-brand;
   }
 
-  /* Botão de ícone: 40px no celular, 32px a partir de md */
+  /* Botões de ícone */
   .btn-icon {
-    @apply inline-flex items-center justify-center rounded-lg p-2.5 text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-600
-      focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-40
-      disabled:hover:bg-transparent md:p-1.5;
+    @apply inline-flex items-center justify-center rounded-xl p-2.5 text-muted transition-colors hover:bg-brand-soft hover:text-brand
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40
+      disabled:hover:bg-transparent md:p-2;
   }
 
   .btn-icon-danger {
@@ -144,55 +142,54 @@
 
   /* Badges */
   .badge {
-    @apply inline-flex items-center gap-1.5 self-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 self-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold;
   }
 
-  .badge-navy {
-    @apply badge bg-navy-tint text-codiub-navy;
+  .badge-brand {
+    @apply badge border border-brand-border bg-brand-soft text-brand-hover;
   }
 
-  /* Tabela */
+  /* Tabela responsiva */
   .cabecalho-tabela {
-    @apply hidden bg-codiub-th text-left text-sm font-semibold text-gray-700 md:table-header-group;
+    @apply hidden border-b border-line bg-subtle/70 text-left text-xs font-semibold text-muted md:table-header-group;
   }
 
   .cabecalho-tabela th {
-    @apply px-4 py-3;
+    @apply px-5 py-3.5;
   }
 
   .linha-tabela {
-    @apply block border-b border-gray-100 p-4 md:table-row md:border-0 md:p-0 md:even:bg-codiub-zebra;
+    @apply block border-b border-line/70 p-4 transition-colors last:border-b-0 md:table-row md:p-0 md:hover:bg-canvas/80;
   }
 
   .celula-tabela {
-    @apply block py-0.5 md:table-cell md:px-4 md:py-3 md:align-middle;
+    @apply block py-1 md:table-cell md:px-5 md:py-3.5 md:align-middle;
   }
 
   .cell-label {
-    @apply font-medium text-gray-600 md:hidden;
+    @apply font-medium text-muted md:hidden;
   }
 
-  /* Paginação (padrão CODIUB: 5 / 10 / 20 itens por página) */
+  /* Paginação (5 / 10 / 20 itens por página) */
   .select-page-size {
-    @apply h-9 rounded-lg border border-gray-300 bg-white px-2.5 text-sm font-medium text-gray-900 transition-colors
-      focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500;
+    @apply h-9 rounded-xl border border-line bg-paper px-2.5 text-sm font-medium text-ink transition-colors
+      focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
   }
 
   .page-btn {
-    @apply inline-flex h-10 min-w-[2.5rem] items-center justify-center rounded-full px-3 text-sm font-semibold text-gray-700 transition-colors
-      hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 md:h-8 md:min-w-[2rem];
+    @apply inline-flex h-10 min-w-[2.5rem] items-center justify-center rounded-xl px-3 text-sm font-semibold text-ink transition-colors
+      hover:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:h-8 md:min-w-[2rem];
   }
 
   .page-btn-active {
-    @apply bg-blue-600 text-white hover:bg-blue-600;
+    @apply bg-brand text-white hover:bg-brand-hover;
   }
 
   /* Diálogo */
   .dialog-overlay {
-    @apply fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 sm:items-center;
+    @apply fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/45 p-4 backdrop-blur-[2px] sm:items-center;
   }
 
-  /* Animação discreta de entrada do Toast (tokens.md §14: 0.25s ease, respeita prefers-reduced-motion) */
   @keyframes toastSlideIn {
     from {
       opacity: 0;

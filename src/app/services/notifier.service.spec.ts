@@ -15,7 +15,7 @@ describe('NotifierService', () => {
     service.limpar();
   });
 
-  it('deve adicionar notificação de sucesso e removê-la após 3000ms (padrão CODIUB)', fakeAsync(async () => {
+  it('deve adicionar notificação de sucesso e removê-la após 3000ms', fakeAsync(async () => {
     service.sucesso('Evento cadastrado');
 
     let lista = await firstValueFrom(service.notificacoes$);
@@ -69,7 +69,7 @@ describe('NotifierService', () => {
     expect(lista.map(item => item.mensagem)).toEqual(['Toast 2', 'Toast 3', 'Toast 4', 'Toast 5']);
   });
 
-  it('deve extrair mensagens amigáveis de HttpErrorResponse nos formatos Problem Details e CODIUB', () => {
+  it('deve extrair mensagens amigáveis de HttpErrorResponse nos formatos Problem Details e API', () => {
     const erroCampo = new HttpErrorResponse({
       status: 400,
       error: { campos: [{ nome: 'email', mensagem: 'Informe um e-mail válido.' }] }

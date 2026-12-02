@@ -15,15 +15,15 @@ export interface StatusInfo {
     dot: string;    // classe da bolinha que acompanha o texto
 }
 
-// Rótulo e cores de cada status (tokens de feedback CODIUB), usados na listagem e nos detalhes
+// Rótulo e cores semânticas de cada status, usados na listagem e nos detalhes
 export function statusEvento(status: string): StatusInfo {
     switch (status) {
         case 'LOTADO':
-            return { label: 'Lotado', badge: 'bg-red-50 text-red-700', dot: 'bg-red-600' };
+            return { label: 'Lotado', badge: 'border border-amber-200 bg-amber-50 text-amber-800', dot: 'bg-amber-600' };
         case 'ENCERRADO':
-            return { label: 'Encerrado', badge: 'bg-gray-100 text-gray-700', dot: 'bg-gray-500' };
+            return { label: 'Encerrado', badge: 'border border-line bg-subtle text-muted', dot: 'bg-stone-500' };
         default:
-            return { label: 'Aberto', badge: 'bg-green-50 text-green-700', dot: 'bg-green-700' };
+            return { label: 'Aberto', badge: 'border border-emerald-200 bg-emerald-50 text-emerald-800', dot: 'bg-emerald-600' };
     }
 }
 

@@ -87,8 +87,8 @@ export class EventoService {
         return this.http.get<Evento>(`${this.apiUrl}/${id}`);
     }
 
-    cadastrarEvento(evento: Omit<Evento, 'id' | 'status'>): Observable<Evento> {
-        return this.http.post<Evento>(this.apiUrl, evento);
+    cadastrarEvento(evento: Omit<Evento, 'id' | 'status'>): Observable<Evento>{
+        return this.http.post<Evento>(`${this.apiUrl}`, evento);
     }
 
     atualizarEvento(id: number, evento: Omit<Evento, 'id' | 'status'>): Observable<Evento> {

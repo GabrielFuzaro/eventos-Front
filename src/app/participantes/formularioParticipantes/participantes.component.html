@@ -1,10 +1,15 @@
-<form [formGroup]="participanteForm" (ngSubmit)="onSubmit()" class="card w-full p-5" novalidate aria-labelledby="tituloInscricao">
+<form [formGroup]="participanteForm" (ngSubmit)="onSubmit()" class="card w-full p-5 sm:p-6" novalidate aria-labelledby="tituloInscricao">
 
-    <p class="eyebrow mb-1">{{ modoListaEspera ? 'Evento lotado' : 'Inscrição' }}</p>
-    <h2 id="tituloInscricao" class="card-title">
+    <div class="flex items-center justify-between gap-2">
+        <span class="badge" [ngClass]="modoListaEspera ? 'border border-amber-200 bg-ochre-soft text-ochre' : 'badge-brand'">
+            {{ modoListaEspera ? 'Evento lotado' : 'Inscrição aberta' }}
+        </span>
+    </div>
+
+    <h2 id="tituloInscricao" class="card-title mt-3">
         {{ modoListaEspera ? 'Entrar na lista de espera' : 'Inscrever participante' }}
     </h2>
-    <p class="mt-1 text-sm text-gray-600">
+    <p class="mt-1 text-sm text-muted">
         {{ modoListaEspera
             ? 'Se alguém desistir, o primeiro da fila assume a vaga automaticamente.'
             : 'Informe o nome e o e-mail de quem vai participar.' }}
@@ -35,7 +40,7 @@
         </div>
     </fieldset>
 
-    <div class="mt-5 border-t border-gray-100 pt-4">
+    <div class="mt-5 border-t border-line pt-4">
         <button type="submit" [disabled]="participanteForm.invalid || encerrado || enviando" class="btn-primary w-full">
             {{ enviando ? 'Enviando...' : (modoListaEspera ? 'Entrar na lista de espera' : 'Inscrever') }}
         </button>

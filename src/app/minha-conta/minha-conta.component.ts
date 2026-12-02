@@ -43,7 +43,7 @@ export class MinhaContaComponent {
   }
 
   get rotuloPerfil(): string {
-    return this.authService.isAdmin() ? 'Administrador' : 'Cidadão';
+    return this.authService.isAdmin() ? 'Administrador' : 'Participante';
   }
 
   get siglaPerfil(): string {

@@ -22,7 +22,7 @@ describe('NotifierComponent', () => {
     notifier.limpar();
   });
 
-  it('deve renderizar os 4 tipos de toast com as cores sólidas, tamanhos e roles do padrão CODIUB', () => {
+  it('deve renderizar os 4 tipos de toast com as cores semânticas, geometria e roles do padrão Plateia', () => {
     notifier.sucesso('Evento cadastrado com sucesso', 0);
     notifier.erro('Erro ao carregar eventos', 0);
     notifier.aviso('Sessão prestes a expirar', 0);
@@ -33,27 +33,26 @@ describe('NotifierComponent', () => {
     const cards = host.querySelectorAll('[role="status"], [role="alert"]');
     expect(cards.length).toBe(4);
 
-    // Sucesso: bg-[#51A351] + text-white + font-bold + w-[300px] + rounded-[3px] + role="status"
+    // Sucesso: bg-brand + text-white + border-brand-hover + rounded-xl + role="status"
     expect(cards[0].getAttribute('role')).toBe('status');
-    expect(cards[0].className).toContain('bg-[#51A351]');
+    expect(cards[0].className).toContain('bg-brand');
     expect(cards[0].className).toContain('text-white');
-    expect(cards[0].className).toContain('font-bold');
-    expect(cards[0].className).toContain('w-[300px]');
-    expect(cards[0].className).toContain('rounded-[3px]');
+    expect(cards[0].className).toContain('border-brand-hover');
+    expect(cards[0].className).toContain('rounded-xl');
 
-    // Erro: bg-[#BD362F] + text-white + role="alert"
+    // Erro: bg-red-700 + text-white + role="alert"
     expect(cards[1].getAttribute('role')).toBe('alert');
-    expect(cards[1].className).toContain('bg-[#BD362F]');
+    expect(cards[1].className).toContain('bg-red-700');
     expect(cards[1].className).toContain('text-white');
 
-    // Aviso: bg-[#F89406] + text-white + role="status"
+    // Aviso: bg-amber-600 + text-white + role="status"
     expect(cards[2].getAttribute('role')).toBe('status');
-    expect(cards[2].className).toContain('bg-[#F89406]');
+    expect(cards[2].className).toContain('bg-amber-600');
     expect(cards[2].className).toContain('text-white');
 
-    // Info: bg-[#2F96B4] + text-white + role="status"
+    // Info: bg-ink + text-white + role="status"
     expect(cards[3].getAttribute('role')).toBe('status');
-    expect(cards[3].className).toContain('bg-[#2F96B4]');
+    expect(cards[3].className).toContain('bg-ink');
     expect(cards[3].className).toContain('text-white');
   });
 

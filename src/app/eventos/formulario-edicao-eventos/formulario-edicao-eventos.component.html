@@ -1,5 +1,4 @@
-<!-- Cabeçalho interno no CMS (sem breadcrumb público) -->
-<div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div class="flex flex-wrap items-center gap-3">
         <h1 class="page-title">Editar evento</h1>
         <span *ngIf="evento" class="badge" [ngClass]="statusEvento(evento.status).badge">
@@ -17,29 +16,29 @@
 </div>
 
 <!-- Carregando -->
-<div *ngIf="carregando" class="card space-y-4 p-5" aria-label="Carregando evento">
-    <div class="h-4 w-32 animate-pulse rounded-lg bg-gray-100"></div>
-    <div class="h-control animate-pulse rounded-lg bg-gray-100"></div>
+<div *ngIf="carregando" class="card space-y-4 p-6" aria-label="Carregando evento">
+    <div class="h-4 w-32 animate-pulse rounded-xl bg-subtle"></div>
+    <div class="h-control animate-pulse rounded-xl bg-subtle"></div>
     <div class="grid gap-4 md:grid-cols-2">
-        <div class="h-control animate-pulse rounded-lg bg-gray-100"></div>
-        <div class="h-control animate-pulse rounded-lg bg-gray-100"></div>
+        <div class="h-control animate-pulse rounded-xl bg-subtle"></div>
+        <div class="h-control animate-pulse rounded-xl bg-subtle"></div>
     </div>
 </div>
 
 <!-- Não encontrado -->
-<div *ngIf="eventoNaoEncontrado" class="card flex flex-col items-center p-8 text-center">
-    <p class="text-base font-semibold text-gray-800">Evento não encontrado</p>
-    <p class="mt-1 text-sm text-gray-600">Ele pode ter sido excluído. Volte para a lista e tente novamente.</p>
+<div *ngIf="eventoNaoEncontrado" class="card flex flex-col items-center p-10 text-center">
+    <p class="font-display text-lg font-bold text-ink">Evento não encontrado</p>
+    <p class="mt-1 text-sm text-muted">Ele pode ter sido excluído. Volte para a agenda e tente novamente.</p>
     <a routerLink="/eventos" class="btn-primary mt-5">Voltar para eventos</a>
 </div>
 
-<form *ngIf="!carregando && !eventoNaoEncontrado" [formGroup]="eventoFormularioEdicao" (ngSubmit)="onSubmit()" class="card w-full p-5" novalidate>
+<form *ngIf="!carregando && !eventoNaoEncontrado" [formGroup]="eventoFormularioEdicao" (ngSubmit)="onSubmit()" class="card w-full p-6 sm:p-7" novalidate>
 
     <h2 class="eyebrow mb-4">Dados gerais</h2>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5">
         <div class="md:col-span-1">
             <label for="codigo" class="label">Código</label>
-            <input id="codigo" type="text" [value]="id" readonly class="input border-transparent bg-codiub-disabled text-center text-gray-800 tabular-nums">
+            <input id="codigo" type="text" [value]="id" readonly class="input border-transparent bg-subtle text-center font-semibold text-ink tabular-nums">
         </div>
         <div class="md:col-span-3">
             <label for="nome" class="label">Nome</label>
@@ -69,7 +68,7 @@
         </div>
     </div>
 
-    <div class="mt-6 border-t border-gray-100 pt-5">
+    <div class="mt-6 border-t border-line pt-5">
         <h2 class="eyebrow mb-4">Data e local</h2>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
             <div>
@@ -87,7 +86,7 @@
         </div>
     </div>
 
-    <div class="mt-6 flex flex-col-reverse items-stretch justify-end gap-2 border-t border-gray-100 pt-4 sm:flex-row sm:items-center">
+    <div class="mt-6 flex flex-col-reverse items-stretch justify-end gap-2 border-t border-line pt-4 sm:flex-row sm:items-center">
         <a [routerLink]="['/eventos', id]" class="btn-secondary w-full sm:w-auto">Cancelar</a>
         <button type="submit" [disabled]="eventoFormularioEdicao.invalid || enviando" class="btn-primary w-full sm:w-auto">
             {{ enviando ? 'Salvando...' : 'Salvar alterações' }}

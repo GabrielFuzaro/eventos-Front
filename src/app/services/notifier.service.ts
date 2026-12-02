@@ -18,7 +18,7 @@ interface ControleTimer {
   iniciadoEm: number;
 }
 
-// Serviço global de notificações (Toast CODIUB — components.md §13):
+// Serviço global de notificações em toast:
 // 3 segundos no canto superior direito (ou topo no celular), tipos sucesso, erro, aviso e info.
 @Injectable({
   providedIn: 'root'
@@ -72,7 +72,7 @@ export class NotifierService {
     this.erroApi(erro, mensagemPadrao);
   }
 
-  // Aliases compatíveis com o padrão legado NotifierService da CODIUB
+  // Aliases compatíveis com chamadas em inglês no NotifierService
   showSuccess(message: string): void {
     this.sucesso(message);
   }

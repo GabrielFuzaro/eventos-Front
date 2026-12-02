@@ -46,7 +46,7 @@ describe('AuthService', () => {
 
     service.carregarUsuario().subscribe(ok => expect(ok).toBeTrue());
     const reqOk = httpMock.expectOne(`${apiUrl}/me`);
-    reqOk.flush({ username: 'cidadao', role: 'USER' });
+    reqOk.flush({ username: 'participante', role: 'USER' });
 
     expect(service.estaLogado()).toBeTrue();
     expect(service.isAdmin()).toBeFalse();
